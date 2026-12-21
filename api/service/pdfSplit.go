@@ -2,49 +2,30 @@ package service
 
 import (
 	"bytes"
+	"context"
 	"fmt"
+	"io"
 
-	"github.com/unidoc/unipdf/v3/model"
+	"github.com/pdfcpu/pdfcpu/pkg/api"
 )
 
-func SplitPDF(file []byte) ([][]byte, error) {
-	setupUniPDFLicense()
-	pdfReader, err := model.NewPdfReader(bytes.NewReader(file))
+// SplitPDF は PDF を 1 ページずつに分割する。
+func SplitPDF(ctx context.Context, file []byte) ([][]byte, error) {
+	if err := validate(ctx, file); err != nil {
+		return nil, err
+	}
+	spans, err := api.SplitRaw(ctx, bytes.NewReader(file), 1, newConfig())
 	if err != nil {
-		return nil, fmt.Errorf("fail to read pdf: %v", err)
+		return nil, fmt.Errorf("split PDF: %w", err)
 	}
 
-	var pdfFiles [][]byte
-	pageCnt, err := pdfReader.GetNumPages()
-	if err != nil {
-		return nil, fmt.Errorf("fail to get page count: %v", err)
-	}
-	for pageNum := 1; pageNum <= pageCnt; pageNum++ {
-		page, err := pdfReader.GetPage(pageNum)
+	pages := make([][]byte, 0, len(spans))
+	for _, span := range spans {
+		page, err := io.ReadAll(span.Reader)
 		if err != nil {
-			return nil, fmt.Errorf("fail to get page %d: %v", pageNum, err)
+			return nil, fmt.Errorf("read page %d: %w", span.From, err)
 		}
-		pdfFile, err := createPDFFile(page)
-		if err != nil {
-			return nil, fmt.Errorf("createPDFFile: fail to append page %d: %v", pageNum, err)
-		}
-		pdfFiles = append(pdfFiles, pdfFile)
+		pages = append(pages, page)
 	}
-
-	return pdfFiles, nil
-}
-
-func createPDFFile(page *model.PdfPage) ([]byte, error) {
-	pdfWriter := model.NewPdfWriter()
-	err := pdfWriter.AddPage(page)
-	if err != nil {
-		return nil, fmt.Errorf("fail to append page: %v", err)
-	}
-
-	var pdfbuf bytes.Buffer
-	err = pdfWriter.Write(&pdfbuf)
-	if err != nil {
-		return nil, fmt.Errorf("fail to write split pdf: %v", err)
-	}
-	return pdfbuf.Bytes(), nil
+	return pages, nil
 }

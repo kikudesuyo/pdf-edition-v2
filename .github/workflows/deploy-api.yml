@@ -1,0 +1,32 @@
+name: Deploy API
+
+# リポジトリ変数 GCP_WORKLOAD_IDENTITY_PROVIDER と GCP_DEPLOY_SERVICE_ACCOUNT を
+# 設定すると、main の api/ の変更が Cloud Run へ自動デプロイされる。
+on:
+  push:
+    branches: [main]
+    paths: ["api/**", ".github/workflows/deploy-api.yml"]
+  workflow_dispatch:
+
+concurrency:
+  group: deploy-api
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+  id-token: write
+
+jobs:
+  deploy:
+    if: github.ref == 'refs/heads/main' && vars.GCP_WORKLOAD_IDENTITY_PROVIDER != ''
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: google-github-actions/auth@v2
+        with:
+          workload_identity_provider: ${{ vars.GCP_WORKLOAD_IDENTITY_PROVIDER }}
+          service_account: ${{ vars.GCP_DEPLOY_SERVICE_ACCOUNT }}
+      - uses: google-github-actions/setup-gcloud@v3
+      - run: gcloud auth configure-docker asia-northeast1-docker.pkg.dev --quiet
+      - working-directory: api
+        run: make docker-push deploy IMAGE_TAG=${{ github.sha }}

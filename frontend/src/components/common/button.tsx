@@ -33,12 +33,15 @@ type ButtonProps = {
   size: Size;
   text: string;
   onClick?: () => void;
+  disabled?: boolean;
 };
 
-const Button = ({ color, size, text, onClick }: ButtonProps) => {
+const Button = ({ color, size, text, onClick, disabled }: ButtonProps) => {
   return (
     <button
-      className={`${colorStyle[color]} ${sizeStyle[size]} transform font-semibold shadow-lg transition-all duration-200 hover:scale-105 active:scale-95`}
+      type="button"
+      disabled={disabled}
+      className={`${colorStyle[color]} ${sizeStyle[size]} transform font-semibold shadow-lg transition-all duration-200 hover:scale-105 active:scale-95 disabled:cursor-not-allowed disabled:opacity-50`}
       onClick={onClick}
     >
       {text}

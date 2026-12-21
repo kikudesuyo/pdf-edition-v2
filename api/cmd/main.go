@@ -1,48 +1,41 @@
 package main
 
 import (
+	"context"
+	"errors"
 	"log"
 	"net/http"
+	"os"
+	"os/signal"
+	"syscall"
+	"time"
 
-	"github.com/gin-gonic/gin"
-	"github.com/kikudesuyo/pdf-edition-v2/backend/handler"
+	"github.com/kikudesuyo/pdf-edition-v2/backend/router"
 )
 
-var allowedOrigins = []string{
-	"http://localhost:3000",
-	"https://pdf-edition-v2.vercel.app",
-}
-
-func CORSMiddleware() gin.HandlerFunc {
-	return func(c *gin.Context) {
-		origin := c.GetHeader("Origin")
-		for _, o := range allowedOrigins {
-			if o == origin {
-				c.Header("Access-Control-Allow-Origin", origin)
-				c.Header("Access-Control-Allow-Methods", "GET, POST, PUT, DELETE, OPTIONS")
-				c.Header("Access-Control-Allow-Headers", "Content-Type, Authorization")
-				c.Header("Access-Control-Allow-Credentials", "true")
-				break
-			}
-		}
-		if c.Request.Method == "OPTIONS" {
-			c.AbortWithStatus(http.StatusOK)
-			return
-		}
-		c.Next()
-	}
-}
-
 func main() {
-	router := gin.Default()
-	router.Use(CORSMiddleware())
+	port := os.Getenv("PORT")
+	if port == "" {
+		port = "8080"
+	}
+	server := &http.Server{Addr: ":" + port, Handler: router.New(), ReadHeaderTimeout: 10 * time.Second}
 
-	router.POST("/api/merge-pdf", handler.MergePDFHandler)
-	router.POST("/api/split-pdf", handler.SplitPDFHandler)
+	ctx, stop := signal.NotifyContext(context.Background(), os.Interrupt, syscall.SIGTERM)
+	defer stop()
+	done := make(chan struct{})
+	go func() {
+		defer close(done)
+		<-ctx.Done()
+		shutdownCtx, cancel := context.WithTimeout(context.Background(), 10*time.Second)
+		defer cancel()
+		if err := server.Shutdown(shutdownCtx); err != nil {
+			log.Printf("shutdown: %v", err)
+		}
+	}()
 
-	port := "8080"
-	if err := router.Run(":" + port); err != nil {
+	log.Printf("Server running on port %s", port)
+	if err := server.ListenAndServe(); !errors.Is(err, http.ErrServerClosed) {
 		log.Fatalf("Failed to start server: %v", err)
 	}
-	log.Printf("Server running on port %s", port)
+	<-done
 }

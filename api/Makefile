@@ -17,7 +17,7 @@ dev:
 	go run cmd/main.go
 
 docker-push:
-	docker build -t ${ARTIFACT_API_IMAGE_URI} .
+	docker build --platform linux/amd64 -t ${ARTIFACT_API_IMAGE_URI} .
 	docker push ${ARTIFACT_API_IMAGE_URI}
 
 deploy:
