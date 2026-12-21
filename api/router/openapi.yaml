@@ -1,0 +1,76 @@
+openapi: 3.1.0
+info:
+  title: pdf-edition-v2 API
+  version: 1.0.0
+  description: PDF の結合と分割を行う API。リクエスト全体の上限は 32MiB。
+paths:
+  /health:
+    get:
+      summary: 死活監視
+      responses:
+        "200":
+          description: OK
+  /api/merge-pdf:
+    post:
+      summary: PDF を指定順に結合する
+      requestBody:
+        required: true
+        content:
+          multipart/form-data:
+            schema:
+              type: object
+              required: [files]
+              properties:
+                files:
+                  type: array
+                  minItems: 2
+                  items:
+                    type: string
+                    format: binary
+      responses:
+        "200":
+          description: 結合した PDF
+          content:
+            application/pdf: {}
+        "400":
+          $ref: "#/components/responses/Error"
+        "413":
+          $ref: "#/components/responses/Error"
+        "500":
+          $ref: "#/components/responses/Error"
+  /api/split-pdf:
+    post:
+      summary: PDF を 1 ページずつに分割する
+      requestBody:
+        required: true
+        content:
+          multipart/form-data:
+            schema:
+              type: object
+              required: [file]
+              properties:
+                file:
+                  type: string
+                  format: binary
+      responses:
+        "200":
+          description: ページごとの PDF を収めた ZIP
+          content:
+            application/zip: {}
+        "400":
+          $ref: "#/components/responses/Error"
+        "413":
+          $ref: "#/components/responses/Error"
+        "500":
+          $ref: "#/components/responses/Error"
+components:
+  responses:
+    Error:
+      description: エラー
+      content:
+        application/json:
+          schema:
+            type: object
+            properties:
+              error:
+                type: string

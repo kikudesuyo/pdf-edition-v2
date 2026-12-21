@@ -1,10 +1,6 @@
 package handler
 
 import (
-	"fmt"
-	"io"
-	"log"
-	"mime/multipart"
 	"net/http"
 
 	"github.com/gin-gonic/gin"
@@ -12,38 +8,26 @@ import (
 )
 
 func SplitPDFHandler(c *gin.Context) {
-	file, err := c.FormFile("file")
+	header, err := c.FormFile("file")
 	if err != nil {
-		c.JSON(http.StatusBadRequest, gin.H{"error": fmt.Sprintf("Failed to get file from form: %v", err)})
-		log.Printf("[SplitPDFHandler] Failed to get file from form: %v", err)
+		failForm(c, err)
 		return
 	}
-
-	pdfBytes, err := fileToByte(file)
+	data, err := readFile(header)
 	if err != nil {
-		log.Printf("[SplitPDFHandler] Failed to read file: %v", err)
-		c.JSON(http.StatusInternalServerError, gin.H{"error": fmt.Sprintf("Failed to read file: %v", err)})
+		fail(c, http.StatusInternalServerError, "fail to read file", err)
 		return
 	}
-	splitPdfs, err := service.SplitPDF(pdfBytes)
+	pages, err := service.SplitPDF(c.Request.Context(), data)
 	if err != nil {
-		c.JSON(http.StatusInternalServerError, gin.H{"error": fmt.Sprintf("Failed to split PDF: %v", err)})
+		failPDF(c, "fail to split pdf", err)
 		return
 	}
-	zipfile, err := service.CreateZip(splitPdfs, "pdf")
+	zipfile, err := service.CreateZip(pages, "pdf")
 	if err != nil {
-		c.JSON(http.StatusInternalServerError, gin.H{"error": fmt.Sprintf("Failed to create zip file: %v", err)})
+		fail(c, http.StatusInternalServerError, "fail to create zip file", err)
 		return
 	}
 	c.Header("Content-Disposition", "attachment; filename=split_pdf.zip")
 	c.Data(http.StatusOK, "application/zip", zipfile)
-}
-
-func fileToByte(file *multipart.FileHeader) ([]byte, error) {
-	f, err := file.Open()
-	if err != nil {
-		return nil, fmt.Errorf("failed to open file: %v", err)
-	}
-	defer f.Close()
-	return io.ReadAll(f)
 }

@@ -34,12 +34,14 @@ const MergePdf = () => {
       const files = fileItems.map((item) => item.file);
       const outputFilename = filename.trim() || "merged";
       await mergePdf(files, outputFilename);
+      // 失敗時はやり直せるように、成功したときだけ一覧を空にする
+      setFileItems([]);
+      setFilename("");
+      setError("");
     } catch {
       setError("PDF 結合に失敗しました");
     } finally {
       setLoading(false);
-      setFileItems([]);
-      setFilename("");
     }
   };
 
@@ -130,6 +132,7 @@ const MergePdf = () => {
                   size="large"
                   text={loading ? "処理中..." : "PDFを結合"}
                   onClick={handleClick}
+                  disabled={loading}
                 />
                 {fileItems.length > 0 && (
                   <p className="text-center text-xs text-slate-400">

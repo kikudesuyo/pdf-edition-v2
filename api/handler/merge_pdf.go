@@ -1,9 +1,7 @@
 package handler
 
 import (
-	"io"
-	"log"
-	"mime/multipart"
+	"errors"
 	"net/http"
 
 	"github.com/gin-gonic/gin"
@@ -13,46 +11,29 @@ import (
 func MergePDFHandler(c *gin.Context) {
 	form, err := c.MultipartForm()
 	if err != nil {
-		c.JSON(http.StatusInternalServerError, gin.H{"error": "fail to parse multipart form"})
-		log.Println("fail to parse multipart form:", err)
+		failForm(c, err)
 		return
 	}
-	files, ok := form.File["files"]
-	if !ok {
-		c.JSON(http.StatusBadRequest, gin.H{"error": "files not uploaded"})
-		log.Println("files not uploaded")
-		return
-	}
-	fileBytes, err := filesToBytes(files)
-	if err != nil {
-		c.JSON(http.StatusInternalServerError, gin.H{"error": "fail to read files"})
-		log.Println("fail to read files:", err)
+	headers := form.File["files"]
+	if len(headers) < 2 {
+		fail(c, http.StatusBadRequest, "at least two files are required", errors.New("too few files"))
 		return
 	}
 
-	mergedPDF, err := service.MergePDF(fileBytes)
-	if err != nil {
-		c.JSON(http.StatusInternalServerError, gin.H{"error": "fail to merge pdf"})
-		log.Println("fail to merge pdf:", err)
-		return
-	}
-	c.Data(http.StatusOK, "application/pdf", mergedPDF)
-}
-
-func filesToBytes(files []*multipart.FileHeader) ([][]byte, error) {
-	var byteArrays [][]byte
-	for _, file := range files {
-		f, err := file.Open()
+	files := make([][]byte, 0, len(headers))
+	for _, header := range headers {
+		data, err := readFile(header)
 		if err != nil {
-			return nil, err
+			fail(c, http.StatusInternalServerError, "fail to read files", err)
+			return
 		}
-		defer f.Close()
-
-		buf, err := io.ReadAll(f)
-		if err != nil {
-			return nil, err
-		}
-		byteArrays = append(byteArrays, buf)
+		files = append(files, data)
 	}
-	return byteArrays, nil
+
+	merged, err := service.MergePDF(c.Request.Context(), files)
+	if err != nil {
+		failPDF(c, "fail to merge pdf", err)
+		return
+	}
+	c.Data(http.StatusOK, "application/pdf", merged)
 }

@@ -28,11 +28,12 @@ const SplitPdf = () => {
     setLoading(true);
     try {
       await splitPdf(file);
+      setFile(null);
+      setError("");
     } catch {
       setError("PDF 分割に失敗しました");
     } finally {
       setLoading(false);
-      setFile(null);
     }
   };
 
@@ -115,6 +116,7 @@ const SplitPdf = () => {
                   size="large"
                   text={loading ? "処理中..." : "PDFを分割"}
                   onClick={handleClick}
+                  disabled={loading}
                 />
                 {file && (
                   <p className="text-center text-xs text-white">
