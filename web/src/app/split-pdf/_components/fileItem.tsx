@@ -11,9 +11,9 @@ const FileItem = ({ file, onDelete }: FileItemProps) => {
   const fileType = getFileTypeFromName(file.name);
 
   return (
-    <div className="group flex items-center justify-between gap-4 rounded-lg border border-slate-300/30 bg-white/10 p-6 backdrop-blur-sm transition-all duration-200 hover:border-slate-200/50 hover:bg-white/15 hover:shadow-lg">
+    <div className="group flex items-center justify-between gap-4 rounded-lg border border-slate-300/30 bg-white/10 p-6 backdrop-blur-xs transition-all duration-200 hover:border-slate-200/50 hover:bg-white/15 hover:shadow-lg">
       <div className="flex min-w-0 flex-1 items-center gap-4">
-        <div className="flex-shrink-0">
+        <div className="shrink-0">
           <FileIcon size="md" fileType={fileType} />
         </div>
         <div className="min-w-0 flex-1">
@@ -27,7 +27,7 @@ const FileItem = ({ file, onDelete }: FileItemProps) => {
       </div>
 
       <button
-        className="group/btn flex-shrink-0 rounded-lg p-3 opacity-70 transition-all hover:scale-110 hover:bg-red-500/20 active:scale-95 group-hover:opacity-100"
+        className="group/btn shrink-0 rounded-lg p-3 opacity-70 transition-all hover:scale-110 hover:bg-red-500/20 active:scale-95 group-hover:opacity-100"
         onClick={(e) => {
           e.stopPropagation();
           onDelete();

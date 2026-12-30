@@ -14,7 +14,7 @@ export default function Layout({ children }: { children: ReactNode }) {
     <html lang="ja">
       <body className="flex min-h-screen flex-col">
         <Header />
-        <main className="flex-grow">{children}</main>
+        <main className="grow">{children}</main>
         <Footer />
       </body>
     </html>

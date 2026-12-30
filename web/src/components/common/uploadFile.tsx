@@ -20,8 +20,8 @@ const UploadFile = ({ onUpload }: Props) => {
         {...getRootProps({
           className: `flex w-full flex-col items-center justify-center gap-6 p-8 border-2 border-dashed rounded-xl text-center cursor-pointer transition-all ${
             isDragActive
-              ? "border-blue-400 bg-blue-500/20 backdrop-blur-sm shadow-lg shadow-blue-500/25"
-              : "border-slate-300/60 bg-slate-800/30 backdrop-blur-sm hover:border-slate-200/80 hover:bg-slate-700/40"
+              ? "border-blue-400 bg-blue-500/20 backdrop-blur-xs shadow-lg shadow-blue-500/25"
+              : "border-slate-300/60 bg-slate-800/30 backdrop-blur-xs hover:border-slate-200/80 hover:bg-slate-700/40"
           }`,
         })}
       >
