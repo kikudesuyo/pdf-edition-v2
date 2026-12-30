@@ -17,7 +17,7 @@ Api backend: [![My Skills](https://skillicons.dev/icons?i=go,gcp)](https://skill
 cd api && go run ./cmd
 
 # Web (http://localhost:3000)
-cd frontend && npm ci && NEXT_PUBLIC_API_BASE_URL=http://localhost:8080 npm run dev
+cd web && npm ci && NEXT_PUBLIC_API_BASE_URL=http://localhost:8080 npm run dev
 ```
 
 API の仕様は `http://localhost:8080/docs`（定義は `api/router/openapi.yaml`）。
