@@ -29,7 +29,7 @@ const docsHTML = `<!doctype html>
 </body>
 </html>`
 
-var defaultOrigins = []string{"http://localhost:3000", "https://pdf-edition-v2.vercel.app"}
+var defaultOrigins = []string{"http://localhost:3000", "https://pdf-edition.kikudesuyo.dev"}
 
 // allowedOrigins は ALLOWED_ORIGINS（カンマ区切り）があればそれを使う。
 func allowedOrigins() []string {
