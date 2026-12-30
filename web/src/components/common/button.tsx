@@ -8,12 +8,12 @@ const colorStyle = {
   dark: "bg-slate-800 text-white hover:bg-slate-900 border border-slate-600",
   // ガラス効果スタイル
   glass:
-    "bg-white/10 text-white border border-white/20 backdrop-blur-sm hover:bg-white/20",
+    "bg-white/10 text-white border border-white/20 backdrop-blur-xs hover:bg-white/20",
   glassBlue:
-    "bg-blue-500/20 text-white border border-blue-400/30 backdrop-blur-sm hover:bg-blue-500/30",
+    "bg-blue-500/20 text-white border border-blue-400/30 backdrop-blur-xs hover:bg-blue-500/30",
   // アクセントカラー
   accent:
-    "bg-gradient-to-r from-blue-500 to-slate-600 text-white hover:from-blue-600 hover:to-slate-700",
+    "bg-linear-to-r/srgb from-blue-500 to-slate-600 text-white hover:from-blue-600 hover:to-slate-700",
   // 透明スタイル
   outline:
     "bg-transparent text-white border-2 border-white/60 hover:bg-white/10 hover:border-white/80",

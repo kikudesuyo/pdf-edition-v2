@@ -2,11 +2,11 @@ import Link from "next/link";
 
 const Home = () => {
   return (
-    <div className="min-h-screen bg-gradient-to-br from-slate-800 via-blue-600 to-slate-700">
+    <div className="min-h-screen bg-linear-to-br/srgb from-slate-800 via-blue-600 to-slate-700">
       <div className="container mx-auto px-5 py-16">
         {/* Hero Section */}
         <section className="mb-16 flex flex-col gap-3 text-center">
-          <h1 className="mb-4 text-5xl font-bold leading-tight text-white md:text-6xl">
+          <h1 className="mb-4 text-5xl font-bold leading-tight text-white md:text-6xl md:leading-none">
             PDFファイルの編集を簡単に
           </h1>
           <p className="mb-2 text-xl text-white/80">
@@ -21,8 +21,8 @@ const Home = () => {
         <section className="mx-auto mb-12 grid max-w-4xl gap-8 md:grid-cols-2">
           {/* PDF分割カード */}
           <Link href="/split-pdf">
-            <div className="group rounded-3xl border border-white/20 bg-white/95 p-8 text-center backdrop-blur-sm transition-all duration-300 hover:-translate-y-2 hover:shadow-2xl">
-              <div className="mx-auto mb-6 flex h-20 w-20 items-center justify-center rounded-2xl bg-gradient-to-br from-slate-700 to-slate-800">
+            <div className="group rounded-3xl border border-white/20 bg-white/95 p-8 text-center backdrop-blur-xs transition-all duration-300 hover:-translate-y-2 hover:shadow-2xl">
+              <div className="mx-auto mb-6 flex h-20 w-20 items-center justify-center rounded-2xl bg-linear-to-br/srgb from-slate-700 to-slate-800">
                 <svg
                   className="h-10 w-10 text-white"
                   fill="currentColor"
@@ -38,15 +38,15 @@ const Home = () => {
               <p className="mb-6 leading-relaxed text-gray-600">
                 PDFファイルを1ページごとに分割。直感的な操作で素早く処理できます。
               </p>
-              <button className="inline-block rounded-xl bg-gradient-to-r from-slate-700 to-slate-800 px-6 py-3 font-semibold text-white transition-all duration-300 hover:-translate-y-1 hover:shadow-lg hover:shadow-slate-500/25">
+              <button className="inline-block rounded-xl bg-linear-to-r/srgb from-slate-700 to-slate-800 px-6 py-3 font-semibold text-white transition-all duration-300 hover:-translate-y-1 hover:shadow-lg hover:shadow-slate-500/25">
                 分割を開始
               </button>
             </div>
           </Link>
           {/* PDF結合カード */}
           <Link href="/merge-pdf">
-            <div className="group rounded-3xl border border-white/20 bg-white/95 p-8 text-center backdrop-blur-sm transition-all duration-300 hover:-translate-y-2 hover:shadow-2xl">
-              <div className="mx-auto mb-6 flex h-20 w-20 items-center justify-center rounded-2xl bg-gradient-to-br from-slate-700 to-slate-800">
+            <div className="group rounded-3xl border border-white/20 bg-white/95 p-8 text-center backdrop-blur-xs transition-all duration-300 hover:-translate-y-2 hover:shadow-2xl">
+              <div className="mx-auto mb-6 flex h-20 w-20 items-center justify-center rounded-2xl bg-linear-to-br/srgb from-slate-700 to-slate-800">
                 <svg
                   className="h-10 w-10 text-white"
                   fill="currentColor"
@@ -62,7 +62,7 @@ const Home = () => {
               <p className="mb-6 leading-relaxed text-gray-600">
                 複数のPDFファイルを一つにまとめて結合。順序も自由に調整できます。
               </p>
-              <button className="inline-block rounded-xl bg-gradient-to-r from-slate-700 to-slate-800 px-6 py-3 font-semibold text-white transition-all duration-300 hover:-translate-y-1 hover:shadow-lg hover:shadow-slate-500/25">
+              <button className="inline-block rounded-xl bg-linear-to-r/srgb from-slate-700 to-slate-800 px-6 py-3 font-semibold text-white transition-all duration-300 hover:-translate-y-1 hover:shadow-lg hover:shadow-slate-500/25">
                 結合を開始
               </button>
             </div>
@@ -70,7 +70,7 @@ const Home = () => {
         </section>
 
         {/* Security Section */}
-        <section className="mx-auto max-w-2xl rounded-3xl border border-white/10 bg-white/10 p-8 text-center backdrop-blur-sm">
+        <section className="mx-auto max-w-2xl rounded-3xl border border-white/10 bg-white/10 p-8 text-center backdrop-blur-xs">
           <div className="mx-auto mb-4 flex h-16 w-16 items-center justify-center rounded-full bg-white/20">
             <svg
               className="h-8 w-8 text-white"

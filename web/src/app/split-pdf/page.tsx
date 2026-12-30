@@ -43,10 +43,10 @@ const SplitPdf = () => {
   };
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-slate-800 via-blue-600 to-slate-700 p-8">
+    <div className="min-h-screen bg-linear-to-br/srgb from-slate-800 via-blue-600 to-slate-700 p-8">
       <div className="mx-auto max-w-6xl">
         <div className="mb-12 text-center">
-          <h1 className="text-5xl font-bold text-white drop-shadow-lg">
+          <h1 className="text-5xl font-bold text-white drop-shadow-title">
             PDF分割
           </h1>
           <p className="mt-4 text-lg text-slate-200">
@@ -56,7 +56,7 @@ const SplitPdf = () => {
 
         <div className="grid grid-cols-1 gap-8 lg:grid-cols-2">
           {/* 左側：アップロードエリア */}
-          <div className="rounded-xl bg-white/10 p-8 backdrop-blur-sm">
+          <div className="rounded-xl bg-white/10 p-8 backdrop-blur-xs">
             <div className="flex flex-col items-center gap-6">
               <h2 className="text-2xl font-semibold text-white">
                 ファイルアップロード
@@ -70,7 +70,7 @@ const SplitPdf = () => {
           </div>
 
           {/* 右側：ファイル表示・実行エリア */}
-          <div className="rounded-xl bg-white/10 p-8 backdrop-blur-sm">
+          <div className="rounded-xl bg-white/10 p-8 backdrop-blur-xs">
             <h2 className="mb-6 text-center text-2xl font-semibold text-white">
               選択中のファイル
             </h2>
@@ -107,7 +107,7 @@ const SplitPdf = () => {
             <div className="border-t border-slate-300/20 pt-6">
               <div className="flex flex-col items-center gap-4">
                 {error && (
-                  <div className="w-full rounded-lg border border-red-400 bg-red-500/20 px-4 py-2 text-center text-red-200 backdrop-blur-sm">
+                  <div className="w-full rounded-lg border border-red-400 bg-red-500/20 px-4 py-2 text-center text-red-200 backdrop-blur-xs">
                     {error}
                   </div>
                 )}
