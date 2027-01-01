@@ -1,0 +1,51 @@
+@import "tailwindcss";
+
+@theme {
+  --color-paper: #f7f5ef;
+  --color-surface: #fffdf9;
+  --color-ink: #1d2540;
+  --color-muted: #5a6078;
+  --color-line: #ddd8cb;
+  --color-accent: #4338ca;
+  --color-accent-strong: #352ba8;
+  --color-accent-soft: #ecebfa;
+  --color-danger: #a32b22;
+  --color-danger-soft: #fbecea;
+  --font-sans:
+    system-ui, -apple-system, "Hiragino Kaku Gothic ProN", "Hiragino Sans",
+    "Noto Sans JP", "Yu Gothic UI", Meiryo, sans-serif;
+}
+
+@layer base {
+  body {
+    @apply bg-paper text-ink antialiased;
+  }
+
+  /* SvelteKit のページ移動の読み上げ用要素。インラインスタイルは _headers で
+     ハッシュ指定して許可しているが、SvelteKit の更新で外れても表示されないようにする */
+  #svelte-announcer {
+    @apply sr-only;
+  }
+
+  :focus-visible {
+    @apply outline-2 outline-offset-2 outline-accent;
+  }
+
+  button:not(:disabled) {
+    cursor: pointer;
+  }
+}
+
+@layer components {
+  .panel {
+    @apply rounded-xl border border-line bg-surface;
+  }
+
+  .btn-primary {
+    @apply rounded-lg bg-accent px-5 py-3 font-semibold text-white hover:bg-accent-strong disabled:cursor-not-allowed disabled:opacity-40;
+  }
+
+  .btn-quiet {
+    @apply shrink-0 rounded-md border border-line bg-surface px-3 py-1.5 text-sm whitespace-nowrap hover:bg-accent-soft disabled:cursor-not-allowed disabled:opacity-30;
+  }
+}
